@@ -1,0 +1,1423 @@
+{
+ "assumptions": {
+  "node_breach_rate_per_year": 0.2,
+  "authority_rate_per_year": 0.05,
+  "epoch_s": 86400.0,
+  "overhead_s": 3603.0,
+  "terminal_window_s": 2851200.0,
+  "EU": [
+   "DE",
+   "FI",
+   "FR",
+   "IE",
+   "NL",
+   "SE"
+  ],
+  "blocs": {
+   "West": [
+    "EU",
+    "JP",
+    "US"
+   ],
+   "CIS": [
+    "KZ",
+    "RU"
+   ]
+  },
+  "endpoints": {
+   "AWS Frankfurt": [
+    "DE",
+    "AWS",
+    "US",
+    true
+   ],
+   "AWS Stockholm": [
+    "SE",
+    "AWS",
+    "US",
+    true
+   ],
+   "AWS UAE": [
+    "AE",
+    "AWS",
+    "US",
+    true
+   ],
+   "AWS Mumbai": [
+    "IN",
+    "AWS",
+    "US",
+    true
+   ],
+   "AWS Virginia": [
+    "US",
+    "AWS",
+    "US",
+    true
+   ],
+   "AWS Tokyo": [
+    "JP",
+    "AWS",
+    "US",
+    true
+   ],
+   "Hetzner Falkenstein": [
+    "DE",
+    "Hetzner",
+    "DE",
+    true
+   ],
+   "Hetzner Helsinki": [
+    "FI",
+    "Hetzner",
+    "DE",
+    true
+   ],
+   "Yandex Moscow": [
+    "RU",
+    "Yandex",
+    "RU",
+    false
+   ],
+   "Org-run KZ": [
+    "KZ",
+    "Org",
+    "KZ",
+    false
+   ],
+   "Partner KZ": [
+    "KZ",
+    "Partner",
+    "KZ",
+    false
+   ],
+   "Local operator AE": [
+    "AE",
+    "LocalAE",
+    "AE",
+    false
+   ],
+   "Local operator IN": [
+    "IN",
+    "LocalIN",
+    "IN",
+    false
+   ]
+  }
+ },
+ "thresholds": [
+  {
+   "placement": "P1 (2,3) three providers",
+   "t": 2,
+   "n": 3,
+   "L0_bypass": 2,
+   "L0_deny": 2,
+   "L1_bypass": 1,
+   "L1_deny": 1,
+   "L1_bypass_by": [
+    "DE"
+   ],
+   "L2_bypass": 1,
+   "L2_deny": 1,
+   "L2_bypass_by": [
+    "West"
+   ]
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "t": 3,
+   "n": 5,
+   "L0_bypass": 1,
+   "L0_deny": 1,
+   "L1_bypass": 1,
+   "L1_deny": 1,
+   "L1_bypass_by": [
+    "US"
+   ],
+   "L2_bypass": 1,
+   "L2_deny": 1,
+   "L2_bypass_by": [
+    "West"
+   ]
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "t": 3,
+   "n": 5,
+   "L0_bypass": 2,
+   "L0_deny": 2,
+   "L1_bypass": 1,
+   "L1_deny": 1,
+   "L1_bypass_by": [
+    "DE"
+   ],
+   "L2_bypass": 1,
+   "L2_deny": 1,
+   "L2_bypass_by": [
+    "West"
+   ]
+  },
+  {
+   "placement": "P4 (3,5) AWS-heavy",
+   "t": 3,
+   "n": 5,
+   "L0_bypass": 1,
+   "L0_deny": 1,
+   "L1_bypass": 1,
+   "L1_deny": 1,
+   "L1_bypass_by": [
+    "US"
+   ],
+   "L2_bypass": 1,
+   "L2_deny": 1,
+   "L2_bypass_by": [
+    "West"
+   ]
+  },
+  {
+   "placement": "P5 (4,7) balanced",
+   "t": 4,
+   "n": 7,
+   "L0_bypass": 1,
+   "L0_deny": 1,
+   "L1_bypass": 1,
+   "L1_deny": 1,
+   "L1_bypass_by": [
+    "US"
+   ],
+   "L2_bypass": 1,
+   "L2_deny": 1,
+   "L2_bypass_by": [
+    "West"
+   ]
+  },
+  {
+   "placement": "P6 (5,9) global",
+   "t": 5,
+   "n": 9,
+   "L0_bypass": 1,
+   "L0_deny": 1,
+   "L1_bypass": 1,
+   "L1_deny": 1,
+   "L1_bypass_by": [
+    "US"
+   ],
+   "L2_bypass": 1,
+   "L2_deny": 1,
+   "L2_bypass_by": [
+    "West"
+   ]
+  },
+  {
+   "placement": "P7 (2,3) bloc-diverse",
+   "t": 2,
+   "n": 3,
+   "L0_bypass": 2,
+   "L0_deny": 2,
+   "L1_bypass": 1,
+   "L1_deny": 1,
+   "L1_bypass_by": [
+    "EU"
+   ],
+   "L2_bypass": 1,
+   "L2_deny": 1,
+   "L2_bypass_by": [
+    "West"
+   ]
+  },
+  {
+   "placement": "P8 (3,5) authority-disjoint",
+   "t": 3,
+   "n": 5,
+   "L0_bypass": 3,
+   "L0_deny": 3,
+   "L1_bypass": 3,
+   "L1_deny": 3,
+   "L1_bypass_by": [
+    "KZ",
+    "FI",
+    "RU"
+   ],
+   "L2_bypass": 2,
+   "L2_deny": 2,
+   "L2_bypass_by": [
+    "CIS",
+    "West"
+   ]
+  },
+  {
+   "placement": "B4 single custodian",
+   "t": 1,
+   "n": 1,
+   "L0_bypass": 1,
+   "L0_deny": 1,
+   "L1_bypass": 1,
+   "L1_deny": 1,
+   "L1_bypass_by": [
+    "FI"
+   ],
+   "L2_bypass": 1,
+   "L2_deny": 1,
+   "L2_bypass_by": [
+    "West"
+   ]
+  }
+ ],
+ "exposure": [
+  {
+   "placement": "P1 (2,3) three providers",
+   "level": "L0-provider",
+   "bound": 0.002032908894957407,
+   "per_epoch": 1.5254066251775117e-06,
+   "terminal": 0.0014761354767676154
+  },
+  {
+   "placement": "P1 (2,3) three providers",
+   "level": "L1",
+   "bound": 0.11517508770677146,
+   "per_epoch": 0.0002868818900987594,
+   "terminal": 0.01046319782072428,
+   "simulated": 0.09875,
+   "wilson95": [
+    0.08988619047082885,
+    0.10838379103892917
+   ]
+  },
+  {
+   "placement": "P1 (2,3) three providers",
+   "level": "L2",
+   "bound": 0.05811017774561682,
+   "per_epoch": 0.00014382762900475287,
+   "terminal": 0.00561309315888202
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "level": "L0-provider",
+   "bound": 0.05664813117223503,
+   "per_epoch": 0.00014269049564931814,
+   "terminal": 0.004566100260233909
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "level": "L1",
+   "bound": 0.11325116462931586,
+   "per_epoch": 0.0002853601076404734,
+   "terminal": 0.00909472534054307,
+   "simulated": 0.10425,
+   "wilson95": [
+    0.09515648052514643,
+    0.11410294672092643
+   ]
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "level": "L2",
+   "bound": 0.0566657293867404,
+   "per_epoch": 0.00014269108691558464,
+   "terminal": 0.004583482662552009
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "level": "L0-provider",
+   "bound": 0.0007977596892849245,
+   "per_epoch": 5.513270553235403e-07,
+   "terminal": 0.0005965253140918323
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "level": "L1",
+   "bound": 0.11361731919210451,
+   "per_epoch": 0.00028564441130952837,
+   "terminal": 0.009357109064126647,
+   "simulated": 0.0975,
+   "wilson95": [
+    0.0886896007604373,
+    0.10708277944561279
+   ]
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "level": "L2",
+   "bound": 0.056656426809238256,
+   "per_epoch": 0.0001426907739074477,
+   "terminal": 0.004574294333019841
+  },
+  {
+   "placement": "P4 (3,5) AWS-heavy",
+   "level": "L0-provider",
+   "bound": 0.0566657293867404,
+   "per_epoch": 0.00014269108691558464,
+   "terminal": 0.004583482662552009
+  },
+  {
+   "placement": "P4 (3,5) AWS-heavy",
+   "level": "L1",
+   "bound": 0.11365510537783989,
+   "per_epoch": 0.0002856651159895013,
+   "terminal": 0.009387338041671908,
+   "simulated": 0.10025,
+   "wilson95": [
+    0.09132269690219012,
+    0.10994440617201741
+   ]
+  },
+  {
+   "placement": "P4 (3,5) AWS-heavy",
+   "level": "L2",
+   "bound": 0.05667611734210899,
+   "per_epoch": 0.00014269143756356963,
+   "terminal": 0.00459374263140608
+  },
+  {
+   "placement": "P5 (4,7) balanced",
+   "level": "L0-provider",
+   "bound": 0.056611048964971364,
+   "per_epoch": 0.00014268915402537892,
+   "terminal": 0.004529507745708062
+  },
+  {
+   "placement": "P5 (4,7) balanced",
+   "level": "L1",
+   "bound": 0.11369682119022191,
+   "per_epoch": 0.00028576345924611745,
+   "terminal": 0.009393158565389043,
+   "simulated": 0.108,
+   "wilson95": [
+    0.09875458839597112,
+    0.11799764276122549
+   ]
+  },
+  {
+   "placement": "P5 (4,7) balanced",
+   "level": "L2",
+   "bound": 0.05659676413494465,
+   "per_epoch": 0.00014268864490048376,
+   "terminal": 0.004515408746268081
+  },
+  {
+   "placement": "P6 (5,9) global",
+   "level": "L0-provider",
+   "bound": 0.05659289196098459,
+   "per_epoch": 0.00014268864043741046,
+   "terminal": 0.004511538201329777
+  },
+  {
+   "placement": "P6 (5,9) global",
+   "level": "L1",
+   "bound": 0.11318596833345926,
+   "per_epoch": 0.0002853579328654249,
+   "terminal": 0.009030322837579163,
+   "simulated": 0.10675,
+   "wilson95": [
+    0.09755480737543706,
+    0.11669982247805163
+   ]
+  },
+  {
+   "placement": "P6 (5,9) global",
+   "level": "L2",
+   "bound": 0.056592017245507005,
+   "per_epoch": 0.0001426886394145507,
+   "terminal": 0.004510663859195996
+  },
+  {
+   "placement": "P7 (2,3) bloc-diverse",
+   "level": "L0-provider",
+   "bound": 0.002032908894957407,
+   "per_epoch": 1.5254066251775117e-06,
+   "terminal": 0.0014761354767676154
+  },
+  {
+   "placement": "P7 (2,3) bloc-diverse",
+   "level": "L1",
+   "bound": 0.05888387252028258,
+   "per_epoch": 0.00014441705150662095,
+   "terminal": 0.006171648720365936,
+   "simulated": 0.051,
+   "wilson95": [
+    0.04460267328211223,
+    0.058258938426003284
+   ]
+  },
+  {
+   "placement": "P7 (2,3) bloc-diverse",
+   "level": "L2",
+   "bound": 0.05811017774561682,
+   "per_epoch": 0.00014382762900475287,
+   "terminal": 0.00561309315888202
+  },
+  {
+   "placement": "P8 (3,5) authority-disjoint",
+   "level": "L0-provider",
+   "bound": 0.00010924552868741594,
+   "per_epoch": 3.624446052823681e-09,
+   "terminal": 0.00010792260587813529
+  },
+  {
+   "placement": "P8 (3,5) authority-disjoint",
+   "level": "L1",
+   "bound": 0.0001347677311869335,
+   "per_epoch": 4.493568535179621e-09,
+   "terminal": 0.00013312757867159293,
+   "simulated": 0.0,
+   "wilson95": [
+    0.0,
+    0.000959478516832434
+   ]
+  },
+  {
+   "placement": "P8 (3,5) authority-disjoint",
+   "level": "L2",
+   "bound": 0.0004914780793634329,
+   "per_epoch": 3.078940254672602e-07,
+   "terminal": 0.0003790967600678829
+  },
+  {
+   "placement": "B4 single custodian",
+   "level": "L0-provider",
+   "bound": 0.2826816748803706,
+   "per_epoch": 0.0007132396255879476,
+   "terminal": 0.022349211540769732
+  },
+  {
+   "placement": "B4 single custodian",
+   "level": "L1",
+   "bound": 0.3955618599517253,
+   "per_epoch": 0.0009983930164849694,
+   "terminal": 0.03114840893471151,
+   "simulated": 0.31725,
+   "wilson95": [
+    0.3030081282117702,
+    0.3318425611861319
+   ]
+  },
+  {
+   "placement": "B4 single custodian",
+   "level": "L2",
+   "bound": 0.2826816748803706,
+   "per_epoch": 0.0007132396255879476,
+   "terminal": 0.022349211540769732
+  }
+ ],
+ "dwell": [
+  {
+   "placement": "P3 (3,5) balanced",
+   "dwell_days": 0,
+   "bound_L1": 0.11361731919210451,
+   "per_epoch": 0.00028564441130952837,
+   "bound_L0": 0.0007977596892849245
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "dwell_days": 1,
+   "bound_L1": 0.11372147163316096,
+   "per_epoch": 0.0002858927978625838,
+   "bound_L0": 0.000992697887174984
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "dwell_days": 7,
+   "bound_L1": 0.11463847741280947,
+   "per_epoch": 0.0002881641229111235,
+   "bound_L0": 0.002443110386488997,
+   "simulated": 0.10385,
+   "wilson95": [
+    0.09969780232230581,
+    0.10815435343561623
+   ],
+   "simulated_L0": 0.0025,
+   "wilson95_L0": [
+    0.001896945943254662,
+    0.003294136953542522
+   ]
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "dwell_days": 21,
+   "bound_L1": 0.12207028506399228,
+   "per_epoch": 0.00030781540330076433,
+   "bound_L0": 0.011047398843326525,
+   "simulated": 0.1084,
+   "wilson95": [
+    0.10416631618458033,
+    0.11278409198101924
+   ],
+   "simulated_L0": 0.0057,
+   "wilson95_L0": [
+    0.0047473500024980885,
+    0.00684250381838
+   ]
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "dwell_days": 60,
+   "bound_L1": 0.24456049265698976,
+   "per_epoch": 0.0006399832039489253,
+   "bound_L0": 0.1363342344248904
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "dwell_days": 0,
+   "bound_L1": 0.11325116462931586,
+   "per_epoch": 0.0002853601076404734,
+   "bound_L0": 0.05664813117223503
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "dwell_days": 1,
+   "bound_L1": 0.11326399512505037,
+   "per_epoch": 0.0002853755543846527,
+   "bound_L0": 0.05665767052121356
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "dwell_days": 7,
+   "bound_L1": 0.11364040996383498,
+   "per_epoch": 0.0002862679162302455,
+   "bound_L0": 0.0569980013577398,
+   "simulated": 0.1035,
+   "wilson95": [
+    0.09935417323553036,
+    0.10779811695257033
+   ],
+   "simulated_L0": 0.0484,
+   "wilson95_L0": [
+    0.04551140557088715,
+    0.051462047768195476
+   ]
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "dwell_days": 21,
+   "bound_L1": 0.11985879448860229,
+   "per_epoch": 0.00030282362273375917,
+   "bound_L0": 0.06302878684714948,
+   "simulated": 0.10655,
+   "wilson95": [
+    0.10234915244685013,
+    0.1109019662782652
+   ],
+   "simulated_L0": 0.05485,
+   "wilson95_L0": [
+    0.05177904903513101,
+    0.05809192694780219
+   ]
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "dwell_days": 60,
+   "bound_L1": 0.2393031646364096,
+   "per_epoch": 0.0006272188794325956,
+   "bound_L0": 0.18129382846504452
+  },
+  {
+   "placement": "P8 (3,5) authority-disjoint",
+   "dwell_days": 0,
+   "bound_L1": 0.0001347677311869335,
+   "per_epoch": 4.493568535179621e-09,
+   "bound_L0": 0.00010924552868741594
+  },
+  {
+   "placement": "P8 (3,5) authority-disjoint",
+   "dwell_days": 1,
+   "bound_L1": 0.00015044605642268807,
+   "per_epoch": 2.2707281771814472e-08,
+   "bound_L0": 0.00012307264297775728
+  },
+  {
+   "placement": "P8 (3,5) authority-disjoint",
+   "dwell_days": 7,
+   "bound_L1": 0.0005563714195418989,
+   "per_epoch": 9.634505961847532e-07,
+   "bound_L0": 0.0005097113077514378,
+   "simulated": 0.0002,
+   "wilson95": [
+    7.777749831242644e-05,
+    0.000514188796801608
+   ],
+   "simulated_L0": 0.0003,
+   "wilson95_L0": [
+    0.0001374978367040132,
+    0.0006544300497875494
+   ]
+  },
+  {
+   "placement": "P8 (3,5) authority-disjoint",
+   "dwell_days": 21,
+   "bound_L1": 0.00692370774944556,
+   "per_epoch": 1.7836952253976836e-05,
+   "bound_L0": 0.006780011984841161,
+   "simulated": 0.0012,
+   "wilson95": [
+    0.0008065558558783837,
+    0.0017850263530109324
+   ],
+   "simulated_L0": 0.0011,
+   "wilson95_L0": [
+    0.0007265612632663787,
+    0.0016650593542454097
+   ]
+  },
+  {
+   "placement": "P8 (3,5) authority-disjoint",
+   "dwell_days": 60,
+   "bound_L1": 0.12732063524196832,
+   "per_epoch": 0.0003444933621266737,
+   "bound_L0": 0.12657094546778724
+  },
+  {
+   "placement": "B4 single custodian",
+   "dwell_days": 0,
+   "bound_L1": 0.3955618599517253,
+   "per_epoch": 0.0009983930164849694,
+   "bound_L0": 0.2826816748803706
+  },
+  {
+   "placement": "B4 single custodian",
+   "dwell_days": 1,
+   "bound_L1": 0.5958381836959389,
+   "per_epoch": 0.0015456412125929688,
+   "bound_L0": 0.48301983383808617
+  },
+  {
+   "placement": "B4 single custodian",
+   "dwell_days": 7,
+   "bound_L1": 1.0,
+   "per_epoch": 0.004822840756109382,
+   "bound_L0": 1.0,
+   "simulated": 0.31745,
+   "wilson95": [
+    0.3110343004651234,
+    0.323935814475199
+   ],
+   "simulated_L0": 0.23605,
+   "wilson95_L0": [
+    0.23021564260530558,
+    0.24198573695370879
+   ]
+  },
+  {
+   "placement": "B4 single custodian",
+   "dwell_days": 21,
+   "bound_L1": 1.0,
+   "per_epoch": 0.012427869231116325,
+   "bound_L0": 1.0,
+   "simulated": 0.3312,
+   "wilson95": [
+    0.3247101580627937,
+    0.33775467569193873
+   ],
+   "simulated_L0": 0.242,
+   "wilson95_L0": [
+    0.2361140542811028,
+    0.24798503996487445
+   ]
+  },
+  {
+   "placement": "B4 single custodian",
+   "dwell_days": 60,
+   "bound_L1": 1.0,
+   "per_epoch": 0.03330825032390684,
+   "bound_L0": 1.0
+  }
+ ],
+ "sweep": [
+  {
+   "lambda": 0.05,
+   "Lambda": 0.0125,
+   "P2 (3,5) one provider|L0-provider": 0.014151454645665933,
+   "P2 (3,5) one provider|L1": 0.02830090402713003,
+   "P3 (3,5) balanced|L0-provider": 4.7780667355802645e-05,
+   "P3 (3,5) balanced|L1": 0.028324901279854778,
+   "P8 (3,5) authority-disjoint|L0-provider": 1.7946725719252311e-06,
+   "P8 (3,5) authority-disjoint|L1": 2.2225122252887884e-06,
+   "ratio_P2_P3_L0": 296.17532422236735,
+   "ratio_P2_P3_L1": 0.999152786006643,
+   "ratio_P2_P8_L1": 12733.745040908683
+  },
+  {
+   "lambda": 0.05,
+   "Lambda": 0.025,
+   "P2 (3,5) one provider|L0-provider": 0.028300247057540796,
+   "P2 (3,5) one provider|L1": 0.056594164102000154,
+   "P3 (3,5) balanced|L0-provider": 0.00010487207217186945,
+   "P3 (3,5) balanced|L1": 0.05664878210395037,
+   "P8 (3,5) authority-disjoint|L0-provider": 3.0908299902176683e-06,
+   "P8 (3,5) authority-disjoint|L1": 4.3161454342732676e-06,
+   "ratio_P2_P3_L0": 269.8549429934118,
+   "ratio_P2_P3_L1": 0.9990358486110082,
+   "ratio_P2_P8_L1": 13112.200449179076
+  },
+  {
+   "lambda": 0.05,
+   "Lambda": 0.05,
+   "P2 (3,5) one provider|L0-provider": 0.05659261687211907,
+   "P2 (3,5) one provider|L1": 0.11316068687415344,
+   "P3 (3,5) balanced|L0-provider": 0.0002495820050943458,
+   "P3 (3,5) balanced|L1": 0.11329608479026063,
+   "P8 (3,5) authority-disjoint|L0-provider": 7.277545850668969e-06,
+   "P8 (3,5) authority-disjoint|L1": 1.1585840734644246e-05,
+   "ratio_P2_P3_L0": 226.74958817934888,
+   "ratio_P2_P3_L1": 0.998804919725533,
+   "ratio_P2_P8_L1": 9767.153671962516
+  },
+  {
+   "lambda": 0.05,
+   "Lambda": 0.1,
+   "P2 (3,5) one provider|L0-provider": 0.11315653717298396,
+   "P2 (3,5) one provider|L1": 0.22621488796686126,
+   "P3 (3,5) balanced|L0-provider": 0.0006599238355708808,
+   "P3 (3,5) balanced|L1": 0.22658772697558258,
+   "P8 (3,5) authority-disjoint|L0-provider": 2.423545863875111e-05,
+   "P8 (3,5) authority-disjoint|L1": 4.319479525780177e-05,
+   "ratio_P2_P3_L0": 171.4690863910008,
+   "ratio_P2_P3_L1": 0.9983545489700707,
+   "ratio_P2_P8_L1": 5237.086704931255
+  },
+  {
+   "lambda": 0.05,
+   "Lambda": 0.2,
+   "P2 (3,5) one provider|L0-provider": 0.22620142477136923,
+   "P2 (3,5) one provider|L1": 0.4520165641933381,
+   "P3 (3,5) balanced|L0-provider": 0.001954953340355064,
+   "P3 (3,5) balanced|L1": 0.4531503894769624,
+   "P8 (3,5) authority-disjoint|L0-provider": 0.00010924552868741607,
+   "P8 (3,5) authority-disjoint|L1": 0.0002099808231424865,
+   "ratio_P2_P3_L0": 115.70681514592358,
+   "ratio_P2_P3_L1": 0.9974979050885667,
+   "ratio_P2_P8_L1": 2152.6564065643915
+  },
+  {
+   "lambda": 0.1,
+   "Lambda": 0.0125,
+   "P2 (3,5) one provider|L0-provider": 0.014157803139556443,
+   "P2 (3,5) one provider|L1": 0.028308951041547497,
+   "P3 (3,5) balanced|L0-provider": 9.561604664201438e-05,
+   "P3 (3,5) balanced|L1": 0.028353000914894053,
+   "P8 (3,5) authority-disjoint|L0-provider": 1.0327375956994368e-05,
+   "P8 (3,5) authority-disjoint|L1": 1.1689023419735714e-05,
+   "ratio_P2_P3_L0": 148.0693213824572,
+   "ratio_P2_P3_L1": 0.9984463770350526,
+   "ratio_P2_P8_L1": 2421.840561440808
+  },
+  {
+   "lambda": 0.1,
+   "Lambda": 0.025,
+   "P2 (3,5) one provider|L0-provider": 0.028306588461947023,
+   "P2 (3,5) one provider|L1": 0.05660408545996161,
+   "P3 (3,5) balanced|L0-provider": 0.00019401404451343298,
+   "P3 (3,5) balanced|L1": 0.05669855901472503,
+   "P8 (3,5) authority-disjoint|L0-provider": 1.4119209032481216e-05,
+   "P8 (3,5) authority-disjoint|L1": 1.7462582502824614e-05,
+   "ratio_P2_P3_L0": 145.89968748364066,
+   "ratio_P2_P3_L1": 0.9983337573933954,
+   "ratio_P2_P8_L1": 3241.4498514641673
+  },
+  {
+   "lambda": 0.1,
+   "Lambda": 0.05,
+   "P2 (3,5) one provider|L0-provider": 0.05659894412156168,
+   "P2 (3,5) one provider|L1": 0.11317489287319875,
+   "P3 (3,5) balanced|L0-provider": 0.00042082051410838957,
+   "P3 (3,5) balanced|L1": 0.11338901435324801,
+   "P8 (3,5) authority-disjoint|L0-provider": 2.423545863875109e-05,
+   "P8 (3,5) authority-disjoint|L1": 3.375747949317547e-05,
+   "ratio_P2_P3_L0": 134.49663745951239,
+   "ratio_P2_P3_L1": 0.9981116205897849,
+   "ratio_P2_P8_L1": 3352.5871768974507
+  },
+  {
+   "lambda": 0.1,
+   "Lambda": 0.1,
+   "P2 (3,5) one provider|L0-provider": 0.1131628362082664,
+   "P2 (3,5) one provider|L1": 0.22623971946361002,
+   "P3 (3,5) balanced|L0-provider": 0.000993309207648509,
+   "P3 (3,5) balanced|L1": 0.22676614364306277,
+   "P8 (3,5) authority-disjoint|L0-provider": 5.668485118044602e-05,
+   "P8 (3,5) authority-disjoint|L1": 8.979378815518414e-05,
+   "ratio_P2_P3_L0": 113.92508529761868,
+   "ratio_P2_P3_L1": 0.997678559193204,
+   "ratio_P2_P8_L1": 2519.5475557019176
+  },
+  {
+   "lambda": 0.1,
+   "Lambda": 0.2,
+   "P2 (3,5) one provider|L0-provider": 0.22620766775938578,
+   "P2 (3,5) one provider|L1": 0.4520702005979765,
+   "P3 (3,5) balanced|L0-provider": 0.002604608352631455,
+   "P3 (3,5) balanced|L1": 0.4534964308915847,
+   "P8 (3,5) authority-disjoint|L0-provider": 0.00018627780545330715,
+   "P8 (3,5) authority-disjoint|L1": 0.00032877154274408747,
+   "ratio_P2_P3_L0": 86.8490141832059,
+   "ratio_P2_P3_L1": 0.9968550352407312,
+   "ratio_P2_P8_L1": 1375.0283763149887
+  },
+  {
+   "lambda": 0.2,
+   "Lambda": 0.0125,
+   "P2 (3,5) one provider|L0-provider": 0.014207155287877485,
+   "P2 (3,5) one provider|L1": 0.028364598283744127,
+   "P3 (3,5) balanced|L0-provider": 0.00022742014024716004,
+   "P3 (3,5) balanced|L1": 0.02844737063148841,
+   "P8 (3,5) authority-disjoint|L0-provider": 6.776490272759782e-05,
+   "P8 (3,5) authority-disjoint|L1": 7.245264634015208e-05,
+   "ratio_P2_P3_L0": 62.47096353224107,
+   "ratio_P2_P3_L1": 0.9970903339779086,
+   "ratio_P2_P8_L1": 391.49154263568875
+  },
+  {
+   "lambda": 0.2,
+   "Lambda": 0.025,
+   "P2 (3,5) one provider|L0-provider": 0.02835588551553596,
+   "P2 (3,5) one provider|L1": 0.05666629403967904,
+   "P3 (3,5) balanced|L0-provider": 0.00040787140877222427,
+   "P3 (3,5) balanced|L1": 0.05683773280541574,
+   "P8 (3,5) authority-disjoint|L0-provider": 8.01727913383544e-05,
+   "P8 (3,5) authority-disjoint|L1": 9.062523820287735e-05,
+   "ratio_P2_P3_L0": 69.5216308514807,
+   "ratio_P2_P3_L1": 0.9969837156185728,
+   "ratio_P2_P8_L1": 625.2816010571312
+  },
+  {
+   "lambda": 0.2,
+   "Lambda": 0.05,
+   "P2 (3,5) one provider|L0-provider": 0.05664813117223503,
+   "P2 (3,5) one provider|L1": 0.11325116462931586,
+   "P3 (3,5) balanced|L0-provider": 0.0007977596892849245,
+   "P3 (3,5) balanced|L1": 0.11361731919210451,
+   "P8 (3,5) authority-disjoint|L0-provider": 0.00010924552868741594,
+   "P8 (3,5) authority-disjoint|L1": 0.0001347677311869335,
+   "ratio_P2_P3_L0": 71.00901679177578,
+   "ratio_P2_P3_L1": 0.9967772997515498,
+   "ratio_P2_P8_L1": 840.3433346535124
+  },
+  {
+   "lambda": 0.2,
+   "Lambda": 0.1,
+   "P2 (3,5) one provider|L0-provider": 0.11321180399733848,
+   "P2 (3,5) one provider|L1": 0.22634771753317234,
+   "P3 (3,5) balanced|L0-provider": 0.0016923535266652,
+   "P3 (3,5) balanced|L1": 0.2271707885460649,
+   "P8 (3,5) authority-disjoint|L0-provider": 0.0001862778054533073,
+   "P8 (3,5) authority-disjoint|L1": 0.00025816081513552224,
+   "ratio_P2_P3_L0": 66.89607237113366,
+   "ratio_P2_P3_L1": 0.9963768624559506,
+   "ratio_P2_P8_L1": 876.7702310451355
+  },
+  {
+   "lambda": 0.2,
+   "Lambda": 0.2,
+   "P2 (3,5) one provider|L0-provider": 0.22625619998652513,
+   "P2 (3,5) one provider|L1": 0.4522548109042724,
+   "P3 (3,5) balanced|L0-provider": 0.003931947944267435,
+   "P3 (3,5) balanced|L1": 0.45424597296093466,
+   "P8 (3,5) authority-disjoint|L0-provider": 0.0004299580261187115,
+   "P8 (3,5) authority-disjoint|L1": 0.0006744057227808553,
+   "ratio_P2_P3_L0": 57.54303037414173,
+   "ratio_P2_P3_L1": 0.995616555401288,
+   "ratio_P2_P8_L1": 670.5975285017417
+  },
+  {
+   "lambda": 0.4,
+   "Lambda": 0.0125,
+   "P2 (3,5) one provider|L0-provider": 0.01458001202956716,
+   "P2 (3,5) one provider|L1": 0.028760036220829163,
+   "P3 (3,5) balanced|L0-provider": 0.0007627351428877193,
+   "P3 (3,5) balanced|L1": 0.02891502005829818,
+   "P8 (3,5) authority-disjoint|L0-provider": 0.00046997639232717665,
+   "P8 (3,5) authority-disjoint|L1": 0.0004864240327324406,
+   "ratio_P2_P3_L0": 19.11543235620055,
+   "ratio_P2_P3_L1": 0.9946400231728514,
+   "ratio_P2_P8_L1": 59.125442588172305
+  },
+  {
+   "lambda": 0.4,
+   "Lambda": 0.025,
+   "P2 (3,5) one provider|L0-provider": 0.02872832629415309,
+   "P2 (3,5) one provider|L1": 0.05708437958839031,
+   "P3 (3,5) balanced|L0-provider": 0.0011045545533653728,
+   "P3 (3,5) balanced|L1": 0.05739935639181358,
+   "P8 (3,5) authority-disjoint|L0-provider": 0.0005123060911600648,
+   "P8 (3,5) authority-disjoint|L1": 0.000547031234668706,
+   "ratio_P2_P3_L0": 26.008970047358194,
+   "ratio_P2_P3_L1": 0.9945125377143046,
+   "ratio_P2_P8_L1": 104.35305330044244
+  },
+  {
+   "lambda": 0.4,
+   "Lambda": 0.05,
+   "P2 (3,5) one provider|L0-provider": 0.057019741433111594,
+   "P2 (3,5) one provider|L1": 0.11371595357226266,
+   "P3 (3,5) balanced|L0-provider": 0.0018151694879888548,
+   "P3 (3,5) balanced|L1": 0.11436568457933931,
+   "P8 (3,5) authority-disjoint|L0-provider": 0.0006041137242275075,
+   "P8 (3,5) authority-disjoint|L1": 0.0006811124491785855,
+   "ratio_P2_P3_L0": 31.412902106616777,
+   "ratio_P2_P3_L1": 0.9943188290310464,
+   "ratio_P2_P8_L1": 166.95621069531606
+  },
+  {
+   "lambda": 0.4,
+   "Lambda": 0.1,
+   "P2 (3,5) one provider|L0-provider": 0.11358175884152016,
+   "P2 (3,5) one provider|L1": 0.22691127011666962,
+   "P3 (3,5) balanced|L0-provider": 0.003343257490507245,
+   "P3 (3,5) balanced|L1": 0.22828781122462916,
+   "P8 (3,5) authority-disjoint|L0-provider": 0.0008177742139175314,
+   "P8 (3,5) authority-disjoint|L1": 0.0010037080747253254,
+   "ratio_P2_P3_L0": 33.973380502106444,
+   "ratio_P2_P3_L1": 0.9939701506594889,
+   "ratio_P2_P8_L1": 226.07297463335254
+  },
+  {
+   "lambda": 0.4,
+   "Lambda": 0.2,
+   "P2 (3,5) one provider|L0-provider": 0.22662286635430887,
+   "P2 (3,5) one provider|L1": 0.45303521051004764,
+   "P3 (3,5) balanced|L0-provider": 0.006818629541329091,
+   "P3 (3,5) balanced|L1": 0.4560810239185293,
+   "P8 (3,5) authority-disjoint|L0-provider": 0.0013762052209992156,
+   "P8 (3,5) authority-disjoint|L1": 0.001888396829180931,
+   "ratio_P2_P3_L0": 33.235837932051,
+   "ratio_P2_P3_L1": 0.9933217712451335,
+   "ratio_P2_P8_L1": 239.90466596289832
+  },
+  {
+   "lambda": 0.8,
+   "Lambda": 0.0125,
+   "P2 (3,5) one provider|L0-provider": 0.017241641868478125,
+   "P2 (3,5) one provider|L1": 0.031495727642682894,
+   "P3 (3,5) balanced|L0-provider": 0.0037371807649365352,
+   "P3 (3,5) balanced|L1": 0.031776398904915,
+   "P8 (3,5) authority-disjoint|L0-provider": 0.003231253891812708,
+   "P8 (3,5) authority-disjoint|L1": 0.003286598616347983,
+   "ratio_P2_P3_L0": 4.613542387418052,
+   "ratio_P2_P3_L1": 0.9911673042917177,
+   "ratio_P2_P8_L1": 9.583077010383597
+  },
+  {
+   "lambda": 0.8,
+   "Lambda": 0.025,
+   "P2 (3,5) one provider|L0-provider": 0.031386991098963146,
+   "P2 (3,5) one provider|L1": 0.05989161540070581,
+   "P3 (3,5) balanced|L0-provider": 0.00438756565038872,
+   "P3 (3,5) balanced|L1": 0.06045646552224115,
+   "P8 (3,5) authority-disjoint|L0-provider": 0.0033715983407268603,
+   "P8 (3,5) authority-disjoint|L1": 0.003485087766992576,
+   "ratio_P2_P3_L0": 7.153623124974185,
+   "ratio_P2_P3_L1": 0.9906569112723347,
+   "ratio_P2_P8_L1": 17.185109645714522
+  },
+  {
+   "lambda": 0.8,
+   "Lambda": 0.05,
+   "P2 (3,5) one provider|L0-provider": 0.05967248620852749,
+   "P2 (3,5) one provider|L1": 0.11666757456774646,
+   "P3 (3,5) balanced|L0-provider": 0.005711487578471553,
+   "P3 (3,5) balanced|L1": 0.11781111518965204,
+   "P8 (3,5) authority-disjoint|L0-provider": 0.0036633478428311004,
+   "P8 (3,5) authority-disjoint|L1": 0.003901630690920253,
+   "ratio_P2_P3_L0": 10.447801100619113,
+   "ratio_P2_P3_L1": 0.990293440308542,
+   "ratio_P2_P8_L1": 29.90225980107533
+  },
+  {
+   "lambda": 0.8,
+   "Lambda": 0.1,
+   "P2 (3,5) one provider|L0-provider": 0.11622270360766046,
+   "P2 (3,5) one provider|L1": 0.23015645736067974,
+   "P3 (3,5) balanced|L0-provider": 0.008451045246325993,
+   "P3 (3,5) balanced|L1": 0.2324974131360299,
+   "P8 (3,5) authority-disjoint|L0-provider": 0.0042918960785754195,
+   "P8 (3,5) authority-disjoint|L1": 0.004814449179363418,
+   "ratio_P2_P3_L0": 13.752464957892293,
+   "ratio_P2_P3_L1": 0.9899312609814694,
+   "ratio_P2_P8_L1": 47.80535608252318
+  },
+  {
+   "lambda": 0.8,
+   "Lambda": 0.2,
+   "P2 (3,5) one provider|L0-provider": 0.22924037045777915,
+   "P2 (3,5) one provider|L1": 0.4568837485315742,
+   "P3 (3,5) balanced|L0-provider": 0.014289973914469891,
+   "P3 (3,5) balanced|L1": 0.4617697760856608,
+   "P8 (3,5) authority-disjoint|L0-provider": 0.005735143841362859,
+   "P8 (3,5) authority-disjoint|L1": 0.006969439129545414,
+   "ratio_P2_P3_L0": 16.04204261182398,
+   "ratio_P2_P3_L1": 0.9894189100128975,
+   "ratio_P2_P8_L1": 65.55531084197513
+  }
+ ],
+ "validation": [
+  {
+   "placement": "P1 (2,3) three providers",
+   "ell": 90003.0,
+   "k": 1,
+   "pgf": 0.0021381931073059905,
+   "exact": 0.002138193107305991,
+   "abs_diff": 4.336808689942018e-19
+  },
+  {
+   "placement": "P1 (2,3) three providers",
+   "ell": 90003.0,
+   "k": 2,
+   "pgf": 1.5254066251775115e-06,
+   "exact": 1.5254066251775117e-06,
+   "abs_diff": 2.117582368135751e-22
+  },
+  {
+   "placement": "P1 (2,3) three providers",
+   "ell": 90003.0,
+   "k": 3,
+   "pgf": 3.628326744976009e-10,
+   "exact": 3.6283267449760095e-10,
+   "abs_diff": 5.169878828456423e-26
+  },
+  {
+   "placement": "P1 (2,3) three providers",
+   "ell": 2851200.0,
+   "k": 1,
+   "pgf": 0.06556033599918427,
+   "exact": 0.06556033599918429,
+   "abs_diff": 1.3877787807814457e-17
+  },
+  {
+   "placement": "P1 (2,3) three providers",
+   "ell": 2851200.0,
+   "k": 2,
+   "pgf": 0.0014761354767676154,
+   "exact": 0.0014761354767676154,
+   "abs_diff": 0.0
+  },
+  {
+   "placement": "P1 (2,3) three providers",
+   "ell": 2851200.0,
+   "k": 3,
+   "pgf": 1.1163146357304791e-05,
+   "exact": 1.1163146357304797e-05,
+   "abs_diff": 5.082197683525802e-21
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "ell": 90003.0,
+   "k": 1,
+   "pgf": 0.003276692755527166,
+   "exact": 0.003276692755527167,
+   "abs_diff": 1.3010426069826053e-18
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "ell": 90003.0,
+   "k": 2,
+   "pgf": 0.00028893334504408934,
+   "exact": 0.0002889333450440894,
+   "abs_diff": 5.421010862427522e-20
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "ell": 90003.0,
+   "k": 3,
+   "pgf": 5.513270553235402e-07,
+   "exact": 5.513270553235403e-07,
+   "abs_diff": 1.0587911840678754e-22
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "ell": 90003.0,
+   "k": 4,
+   "pgf": 2.0685725221625832e-08,
+   "exact": 2.0685725221625836e-08,
+   "abs_diff": 3.308722450212111e-24
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "ell": 90003.0,
+   "k": 5,
+   "pgf": 1.458793677088609e-11,
+   "exact": 1.458793677088609e-11,
+   "abs_diff": 0.0
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "ell": 2851200.0,
+   "k": 1,
+   "pgf": 0.09875001113651871,
+   "exact": 0.09875001113651874,
+   "abs_diff": 2.7755575615628914e-17
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "ell": 2851200.0,
+   "k": 2,
+   "pgf": 0.012368106268361998,
+   "exact": 0.012368106268361996,
+   "abs_diff": 1.734723475976807e-18
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "ell": 2851200.0,
+   "k": 3,
+   "pgf": 0.0005965253140918322,
+   "exact": 0.0005965253140918323,
+   "abs_diff": 1.0842021724855044e-19
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "ell": 2851200.0,
+   "k": 4,
+   "pgf": 3.089359963642095e-05,
+   "exact": 3.089359963642095e-05,
+   "abs_diff": 0.0
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "ell": 2851200.0,
+   "k": 5,
+   "pgf": 5.213852396962668e-07,
+   "exact": 5.213852396962668e-07,
+   "abs_diff": 0.0
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "ell": 90003.0,
+   "k": 1,
+   "pgf": 0.0029921896787953334,
+   "exact": 0.0029921896787953343,
+   "abs_diff": 8.673617379884035e-19
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "ell": 90003.0,
+   "k": 2,
+   "pgf": 0.000145940674158466,
+   "exact": 0.000145940674158466,
+   "abs_diff": 0.0
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "ell": 90003.0,
+   "k": 3,
+   "pgf": 0.00014269049564931814,
+   "exact": 0.00014269049564931814,
+   "abs_diff": 0.0
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "ell": 90003.0,
+   "k": 4,
+   "pgf": 0.0001426886399331942,
+   "exact": 0.0001426886399331942,
+   "abs_diff": 0.0
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "ell": 90003.0,
+   "k": 5,
+   "pgf": 0.000142688639403426,
+   "exact": 0.000142688639403426,
+   "abs_diff": 0.0
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "ell": 2851200.0,
+   "k": 1,
+   "pgf": 0.09056477758121437,
+   "exact": 0.0905647775812144,
+   "abs_diff": 2.7755575615628914e-17
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "ell": 2851200.0,
+   "k": 2,
+   "pgf": 0.007593980836138261,
+   "exact": 0.0075939808361382595,
+   "abs_diff": 1.734723475976807e-18
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "ell": 2851200.0,
+   "k": 3,
+   "pgf": 0.00456610026023391,
+   "exact": 0.004566100260233909,
+   "abs_diff": 8.673617379884035e-19
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "ell": 2851200.0,
+   "k": 4,
+   "pgf": 0.004510851539348974,
+   "exact": 0.004510851539348974,
+   "abs_diff": 0.0
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "ell": 2851200.0,
+   "k": 5,
+   "pgf": 0.004510347486913136,
+   "exact": 0.004510347486913136,
+   "abs_diff": 0.0
+  }
+ ],
+ "rotation": [
+  {
+   "placement": "P2 (3,5) one provider",
+   "period_h": 1,
+   "L0-provider": 0.10460720402644516,
+   "L0-provider_terminal": 0.004566100260233909,
+   "L1": 0.20917578803321432,
+   "L1_terminal": 0.00909472534054307
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "period_h": 6,
+   "L0-provider": 0.06290527202851647,
+   "L0-provider_terminal": 0.004566100260233909,
+   "L1": 0.12577072097279235,
+   "L1_terminal": 0.00909472534054307
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "period_h": 24,
+   "L0-provider": 0.05664813117223503,
+   "L0-provider_terminal": 0.004566100260233909,
+   "L1": 0.11325116462931586,
+   "L1_terminal": 0.00909472534054307
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "period_h": 168,
+   "L0-provider": 0.05486929584276637,
+   "L0-provider_terminal": 0.004566100260233909,
+   "L1": 0.10964416011920436,
+   "L1_terminal": 0.00909472534054307
+  },
+  {
+   "placement": "P2 (3,5) one provider",
+   "period_h": 720,
+   "L0-provider": 0.05504719237921993,
+   "L0-provider_terminal": 0.004566100260233909,
+   "L1": 0.10969480798340456,
+   "L1_terminal": 0.00909472534054307
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "period_h": 1,
+   "L0-provider": 0.0006273797968815592,
+   "L0-provider_terminal": 0.0005965253140918323,
+   "L1": 0.20945416331644096,
+   "L1_terminal": 0.009357109064126647
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "period_h": 6,
+   "L0-provider": 0.0006595174358466762,
+   "L0-provider_terminal": 0.0005965253140918323,
+   "L1": 0.12606571688611484,
+   "L1_terminal": 0.009357109064126647
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "period_h": 24,
+   "L0-provider": 0.0007977596892849245,
+   "L0-provider_terminal": 0.0005965253140918323,
+   "L1": 0.11361731919210451,
+   "L1_terminal": 0.009357109064126647
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "period_h": 168,
+   "L0-provider": 0.0019307446056026898,
+   "L0-provider_terminal": 0.0005965253140918323,
+   "L1": 0.11057337100330332,
+   "L1_terminal": 0.009357109064126647
+  },
+  {
+   "placement": "P3 (3,5) balanced",
+   "period_h": 720,
+   "L0-provider": 0.006573976505435492,
+   "L0-provider_terminal": 0.0005965253140918323,
+   "L1": 0.11262341930539156,
+   "L1_terminal": 0.009357109064126647
+  },
+  {
+   "placement": "P8 (3,5) authority-disjoint",
+   "period_h": 1,
+   "L0-provider": 0.00010793891273126684,
+   "L0-provider_terminal": 0.00010792260587813529,
+   "L1": 0.00013314779890131236,
+   "L1_terminal": 0.00013312757867159293
+  },
+  {
+   "placement": "P8 (3,5) authority-disjoint",
+   "period_h": 6,
+   "L0-provider": 0.00010803897813988891,
+   "L0-provider_terminal": 0.00010792260587813529,
+   "L1": 0.0001332718735804928,
+   "L1_terminal": 0.00013312757867159293
+  },
+  {
+   "placement": "P8 (3,5) authority-disjoint",
+   "period_h": 24,
+   "L0-provider": 0.00010924552868741594,
+   "L0-provider_terminal": 0.00010792260587813529,
+   "L1": 0.0001347677311869335,
+   "L1_terminal": 0.00013312757867159293
+  },
+  {
+   "placement": "P8 (3,5) authority-disjoint",
+   "period_h": 168,
+   "L0-provider": 0.000165584471998189,
+   "L0-provider_terminal": 0.00010792260587813529,
+   "L1": 0.00020454834560710558,
+   "L1_terminal": 0.00013312757867159293
+  },
+  {
+   "placement": "P8 (3,5) authority-disjoint",
+   "period_h": 720,
+   "L0-provider": 0.0011045719190945224,
+   "L0-provider_terminal": 0.00010792260587813529,
+   "L1": 0.0013631130806375797,
+   "L1_terminal": 0.00013312757867159293
+  },
+  {
+   "placement": "B4 single custodian",
+   "period_h": 1,
+   "L0-provider": 0.5225432638456843,
+   "L0-provider_terminal": 0.022349211540769732,
+   "L1": 0.7314120849991196,
+   "L1_terminal": 0.03114840893471151
+  },
+  {
+   "placement": "B4 single custodian",
+   "period_h": 6,
+   "L0-provider": 0.31402146206185316,
+   "L0-provider_terminal": 0.022349211540769732,
+   "L1": 0.4394732436995791,
+   "L1_terminal": 0.03114840893471151
+  },
+  {
+   "placement": "B4 single custodian",
+   "period_h": 24,
+   "L0-provider": 0.2826816748803706,
+   "L0-provider_terminal": 0.022349211540769732,
+   "L1": 0.3955618599517253,
+   "L1_terminal": 0.03114840893471151
+  },
+  {
+   "placement": "B4 single custodian",
+   "period_h": 168,
+   "L0-provider": 0.2732330437264258,
+   "L0-provider_terminal": 0.022349211540769732,
+   "L1": 0.3820474544558042,
+   "L1_terminal": 0.03114840893471151
+  },
+  {
+   "placement": "B4 single custodian",
+   "period_h": 720,
+   "L0-provider": 0.2701386597333079,
+   "L0-provider_terminal": 0.022349211540769732,
+   "L1": 0.3766348012432341,
+   "L1_terminal": 0.03114840893471151
+  }
+ ]
+}

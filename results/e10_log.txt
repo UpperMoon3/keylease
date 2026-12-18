@@ -1,0 +1,79 @@
+{'placement': 'P1 (2,3) three providers', 't': 2, 'n': 3, 'L0_bypass': 2, 'L0_deny': 2, 'L1_bypass': 1, 'L1_deny': 1, 'L1_bypass_by': ['DE'], 'L2_bypass': 1, 'L2_deny': 1, 'L2_bypass_by': ['West']}
+{'placement': 'P2 (3,5) one provider', 't': 3, 'n': 5, 'L0_bypass': 1, 'L0_deny': 1, 'L1_bypass': 1, 'L1_deny': 1, 'L1_bypass_by': ['US'], 'L2_bypass': 1, 'L2_deny': 1, 'L2_bypass_by': ['West']}
+{'placement': 'P3 (3,5) balanced', 't': 3, 'n': 5, 'L0_bypass': 2, 'L0_deny': 2, 'L1_bypass': 1, 'L1_deny': 1, 'L1_bypass_by': ['DE'], 'L2_bypass': 1, 'L2_deny': 1, 'L2_bypass_by': ['West']}
+{'placement': 'P4 (3,5) AWS-heavy', 't': 3, 'n': 5, 'L0_bypass': 1, 'L0_deny': 1, 'L1_bypass': 1, 'L1_deny': 1, 'L1_bypass_by': ['US'], 'L2_bypass': 1, 'L2_deny': 1, 'L2_bypass_by': ['West']}
+{'placement': 'P5 (4,7) balanced', 't': 4, 'n': 7, 'L0_bypass': 1, 'L0_deny': 1, 'L1_bypass': 1, 'L1_deny': 1, 'L1_bypass_by': ['US'], 'L2_bypass': 1, 'L2_deny': 1, 'L2_bypass_by': ['West']}
+{'placement': 'P6 (5,9) global', 't': 5, 'n': 9, 'L0_bypass': 1, 'L0_deny': 1, 'L1_bypass': 1, 'L1_deny': 1, 'L1_bypass_by': ['US'], 'L2_bypass': 1, 'L2_deny': 1, 'L2_bypass_by': ['West']}
+{'placement': 'P7 (2,3) bloc-diverse', 't': 2, 'n': 3, 'L0_bypass': 2, 'L0_deny': 2, 'L1_bypass': 1, 'L1_deny': 1, 'L1_bypass_by': ['EU'], 'L2_bypass': 1, 'L2_deny': 1, 'L2_bypass_by': ['West']}
+{'placement': 'P8 (3,5) authority-disjoint', 't': 3, 'n': 5, 'L0_bypass': 3, 'L0_deny': 3, 'L1_bypass': 3, 'L1_deny': 3, 'L1_bypass_by': ['KZ', 'FI', 'RU'], 'L2_bypass': 2, 'L2_deny': 2, 'L2_bypass_by': ['CIS', 'West']}
+{'placement': 'B4 single custodian', 't': 1, 'n': 1, 'L0_bypass': 1, 'L0_deny': 1, 'L1_bypass': 1, 'L1_deny': 1, 'L1_bypass_by': ['FI'], 'L2_bypass': 1, 'L2_deny': 1, 'L2_bypass_by': ['West']}
+max |pgf - exact| = 2.7755575615628914e-17
+{'placement': 'P1 (2,3) three providers', 'level': 'L0-provider', 'bound': 0.002032908894957407, 'per_epoch': 1.5254066251775117e-06, 'terminal': 0.0014761354767676154}
+{'placement': 'P1 (2,3) three providers', 'level': 'L1', 'bound': 0.11517508770677146, 'per_epoch': 0.0002868818900987594, 'terminal': 0.01046319782072428, 'simulated': 0.09875, 'wilson95': (0.08988619047082885, 0.10838379103892917)}
+{'placement': 'P1 (2,3) three providers', 'level': 'L2', 'bound': 0.05811017774561682, 'per_epoch': 0.00014382762900475287, 'terminal': 0.00561309315888202}
+{'placement': 'P2 (3,5) one provider', 'level': 'L0-provider', 'bound': 0.05664813117223503, 'per_epoch': 0.00014269049564931814, 'terminal': 0.004566100260233909}
+{'placement': 'P2 (3,5) one provider', 'level': 'L1', 'bound': 0.11325116462931586, 'per_epoch': 0.0002853601076404734, 'terminal': 0.00909472534054307, 'simulated': 0.10425, 'wilson95': (0.09515648052514643, 0.11410294672092643)}
+{'placement': 'P2 (3,5) one provider', 'level': 'L2', 'bound': 0.0566657293867404, 'per_epoch': 0.00014269108691558464, 'terminal': 0.004583482662552009}
+{'placement': 'P3 (3,5) balanced', 'level': 'L0-provider', 'bound': 0.0007977596892849245, 'per_epoch': 5.513270553235403e-07, 'terminal': 0.0005965253140918323}
+{'placement': 'P3 (3,5) balanced', 'level': 'L1', 'bound': 0.11361731919210451, 'per_epoch': 0.00028564441130952837, 'terminal': 0.009357109064126647, 'simulated': 0.0975, 'wilson95': (0.0886896007604373, 0.10708277944561279)}
+{'placement': 'P3 (3,5) balanced', 'level': 'L2', 'bound': 0.056656426809238256, 'per_epoch': 0.0001426907739074477, 'terminal': 0.004574294333019841}
+{'placement': 'P4 (3,5) AWS-heavy', 'level': 'L0-provider', 'bound': 0.0566657293867404, 'per_epoch': 0.00014269108691558464, 'terminal': 0.004583482662552009}
+{'placement': 'P4 (3,5) AWS-heavy', 'level': 'L1', 'bound': 0.11365510537783989, 'per_epoch': 0.0002856651159895013, 'terminal': 0.009387338041671908, 'simulated': 0.10025, 'wilson95': (0.09132269690219012, 0.10994440617201741)}
+{'placement': 'P4 (3,5) AWS-heavy', 'level': 'L2', 'bound': 0.05667611734210899, 'per_epoch': 0.00014269143756356963, 'terminal': 0.00459374263140608}
+{'placement': 'P5 (4,7) balanced', 'level': 'L0-provider', 'bound': 0.056611048964971364, 'per_epoch': 0.00014268915402537892, 'terminal': 0.004529507745708062}
+{'placement': 'P5 (4,7) balanced', 'level': 'L1', 'bound': 0.11369682119022191, 'per_epoch': 0.00028576345924611745, 'terminal': 0.009393158565389043, 'simulated': 0.108, 'wilson95': (0.09875458839597112, 0.11799764276122549)}
+{'placement': 'P5 (4,7) balanced', 'level': 'L2', 'bound': 0.05659676413494465, 'per_epoch': 0.00014268864490048376, 'terminal': 0.004515408746268081}
+{'placement': 'P6 (5,9) global', 'level': 'L0-provider', 'bound': 0.05659289196098459, 'per_epoch': 0.00014268864043741046, 'terminal': 0.004511538201329777}
+{'placement': 'P6 (5,9) global', 'level': 'L1', 'bound': 0.11318596833345926, 'per_epoch': 0.0002853579328654249, 'terminal': 0.009030322837579163, 'simulated': 0.10675, 'wilson95': (0.09755480737543706, 0.11669982247805163)}
+{'placement': 'P6 (5,9) global', 'level': 'L2', 'bound': 0.056592017245507005, 'per_epoch': 0.0001426886394145507, 'terminal': 0.004510663859195996}
+{'placement': 'P7 (2,3) bloc-diverse', 'level': 'L0-provider', 'bound': 0.002032908894957407, 'per_epoch': 1.5254066251775117e-06, 'terminal': 0.0014761354767676154}
+{'placement': 'P7 (2,3) bloc-diverse', 'level': 'L1', 'bound': 0.05888387252028258, 'per_epoch': 0.00014441705150662095, 'terminal': 0.006171648720365936, 'simulated': 0.051, 'wilson95': (0.04460267328211223, 0.058258938426003284)}
+{'placement': 'P7 (2,3) bloc-diverse', 'level': 'L2', 'bound': 0.05811017774561682, 'per_epoch': 0.00014382762900475287, 'terminal': 0.00561309315888202}
+{'placement': 'P8 (3,5) authority-disjoint', 'level': 'L0-provider', 'bound': 0.00010924552868741594, 'per_epoch': 3.624446052823681e-09, 'terminal': 0.00010792260587813529}
+{'placement': 'P8 (3,5) authority-disjoint', 'level': 'L1', 'bound': 0.0001347677311869335, 'per_epoch': 4.493568535179621e-09, 'terminal': 0.00013312757867159293, 'simulated': 0.0, 'wilson95': (0.0, 0.000959478516832434)}
+{'placement': 'P8 (3,5) authority-disjoint', 'level': 'L2', 'bound': 0.0004914780793634329, 'per_epoch': 3.078940254672602e-07, 'terminal': 0.0003790967600678829}
+{'placement': 'B4 single custodian', 'level': 'L0-provider', 'bound': 0.2826816748803706, 'per_epoch': 0.0007132396255879476, 'terminal': 0.022349211540769732}
+{'placement': 'B4 single custodian', 'level': 'L1', 'bound': 0.3955618599517253, 'per_epoch': 0.0009983930164849694, 'terminal': 0.03114840893471151, 'simulated': 0.31725, 'wilson95': (0.3030081282117702, 0.3318425611861319)}
+{'placement': 'B4 single custodian', 'level': 'L2', 'bound': 0.2826816748803706, 'per_epoch': 0.0007132396255879476, 'terminal': 0.022349211540769732}
+{'placement': 'P3 (3,5) balanced', 'dwell_days': 0, 'bound_L1': 0.11361731919210451, 'per_epoch': 0.00028564441130952837, 'bound_L0': 0.0007977596892849245}
+{'placement': 'P3 (3,5) balanced', 'dwell_days': 1, 'bound_L1': 0.11372147163316096, 'per_epoch': 0.0002858927978625838, 'bound_L0': 0.000992697887174984}
+{'placement': 'P3 (3,5) balanced', 'dwell_days': 7, 'bound_L1': 0.11463847741280947, 'per_epoch': 0.0002881641229111235, 'bound_L0': 0.002443110386488997, 'simulated': 0.10385, 'wilson95': (0.09969780232230581, 0.10815435343561623), 'simulated_L0': 0.0025, 'wilson95_L0': (0.001896945943254662, 0.003294136953542522)}
+{'placement': 'P3 (3,5) balanced', 'dwell_days': 21, 'bound_L1': 0.12207028506399228, 'per_epoch': 0.00030781540330076433, 'bound_L0': 0.011047398843326525, 'simulated': 0.1084, 'wilson95': (0.10416631618458033, 0.11278409198101924), 'simulated_L0': 0.0057, 'wilson95_L0': (0.0047473500024980885, 0.00684250381838)}
+{'placement': 'P3 (3,5) balanced', 'dwell_days': 60, 'bound_L1': 0.24456049265698976, 'per_epoch': 0.0006399832039489253, 'bound_L0': 0.1363342344248904}
+{'placement': 'P2 (3,5) one provider', 'dwell_days': 0, 'bound_L1': 0.11325116462931586, 'per_epoch': 0.0002853601076404734, 'bound_L0': 0.05664813117223503}
+{'placement': 'P2 (3,5) one provider', 'dwell_days': 1, 'bound_L1': 0.11326399512505037, 'per_epoch': 0.0002853755543846527, 'bound_L0': 0.05665767052121356}
+{'placement': 'P2 (3,5) one provider', 'dwell_days': 7, 'bound_L1': 0.11364040996383498, 'per_epoch': 0.0002862679162302455, 'bound_L0': 0.0569980013577398, 'simulated': 0.1035, 'wilson95': (0.09935417323553036, 0.10779811695257033), 'simulated_L0': 0.0484, 'wilson95_L0': (0.04551140557088715, 0.051462047768195476)}
+{'placement': 'P2 (3,5) one provider', 'dwell_days': 21, 'bound_L1': 0.11985879448860229, 'per_epoch': 0.00030282362273375917, 'bound_L0': 0.06302878684714948, 'simulated': 0.10655, 'wilson95': (0.10234915244685013, 0.1109019662782652), 'simulated_L0': 0.05485, 'wilson95_L0': (0.05177904903513101, 0.05809192694780219)}
+{'placement': 'P2 (3,5) one provider', 'dwell_days': 60, 'bound_L1': 0.2393031646364096, 'per_epoch': 0.0006272188794325956, 'bound_L0': 0.18129382846504452}
+{'placement': 'P8 (3,5) authority-disjoint', 'dwell_days': 0, 'bound_L1': 0.0001347677311869335, 'per_epoch': 4.493568535179621e-09, 'bound_L0': 0.00010924552868741594}
+{'placement': 'P8 (3,5) authority-disjoint', 'dwell_days': 1, 'bound_L1': 0.00015044605642268807, 'per_epoch': 2.2707281771814472e-08, 'bound_L0': 0.00012307264297775728}
+{'placement': 'P8 (3,5) authority-disjoint', 'dwell_days': 7, 'bound_L1': 0.0005563714195418989, 'per_epoch': 9.634505961847532e-07, 'bound_L0': 0.0005097113077514378, 'simulated': 0.0002, 'wilson95': (7.777749831242644e-05, 0.000514188796801608), 'simulated_L0': 0.0003, 'wilson95_L0': (0.0001374978367040132, 0.0006544300497875494)}
+{'placement': 'P8 (3,5) authority-disjoint', 'dwell_days': 21, 'bound_L1': 0.00692370774944556, 'per_epoch': 1.7836952253976836e-05, 'bound_L0': 0.006780011984841161, 'simulated': 0.0012, 'wilson95': (0.0008065558558783837, 0.0017850263530109324), 'simulated_L0': 0.0011, 'wilson95_L0': (0.0007265612632663787, 0.0016650593542454097)}
+{'placement': 'P8 (3,5) authority-disjoint', 'dwell_days': 60, 'bound_L1': 0.12732063524196832, 'per_epoch': 0.0003444933621266737, 'bound_L0': 0.12657094546778724}
+{'placement': 'B4 single custodian', 'dwell_days': 0, 'bound_L1': 0.3955618599517253, 'per_epoch': 0.0009983930164849694, 'bound_L0': 0.2826816748803706}
+{'placement': 'B4 single custodian', 'dwell_days': 1, 'bound_L1': 0.5958381836959389, 'per_epoch': 0.0015456412125929688, 'bound_L0': 0.48301983383808617}
+{'placement': 'B4 single custodian', 'dwell_days': 7, 'bound_L1': 1.0, 'per_epoch': 0.004822840756109382, 'bound_L0': 1.0, 'simulated': 0.31745, 'wilson95': (0.3110343004651234, 0.323935814475199), 'simulated_L0': 0.23605, 'wilson95_L0': (0.23021564260530558, 0.24198573695370879)}
+{'placement': 'B4 single custodian', 'dwell_days': 21, 'bound_L1': 1.0, 'per_epoch': 0.012427869231116325, 'bound_L0': 1.0, 'simulated': 0.3312, 'wilson95': (0.3247101580627937, 0.33775467569193873), 'simulated_L0': 0.242, 'wilson95_L0': (0.2361140542811028, 0.24798503996487445)}
+{'placement': 'B4 single custodian', 'dwell_days': 60, 'bound_L1': 1.0, 'per_epoch': 0.03330825032390684, 'bound_L0': 1.0}
+{'placement': 'P2 (3,5) one provider', 'period_h': 1, 'L0-provider': 0.10460720402644516, 'L0-provider_terminal': 0.004566100260233909, 'L1': 0.20917578803321432, 'L1_terminal': 0.00909472534054307}
+{'placement': 'P2 (3,5) one provider', 'period_h': 6, 'L0-provider': 0.06290527202851647, 'L0-provider_terminal': 0.004566100260233909, 'L1': 0.12577072097279235, 'L1_terminal': 0.00909472534054307}
+{'placement': 'P2 (3,5) one provider', 'period_h': 24, 'L0-provider': 0.05664813117223503, 'L0-provider_terminal': 0.004566100260233909, 'L1': 0.11325116462931586, 'L1_terminal': 0.00909472534054307}
+{'placement': 'P2 (3,5) one provider', 'period_h': 168, 'L0-provider': 0.05486929584276637, 'L0-provider_terminal': 0.004566100260233909, 'L1': 0.10964416011920436, 'L1_terminal': 0.00909472534054307}
+{'placement': 'P2 (3,5) one provider', 'period_h': 720, 'L0-provider': 0.05504719237921993, 'L0-provider_terminal': 0.004566100260233909, 'L1': 0.10969480798340456, 'L1_terminal': 0.00909472534054307}
+{'placement': 'P3 (3,5) balanced', 'period_h': 1, 'L0-provider': 0.0006273797968815592, 'L0-provider_terminal': 0.0005965253140918323, 'L1': 0.20945416331644096, 'L1_terminal': 0.009357109064126647}
+{'placement': 'P3 (3,5) balanced', 'period_h': 6, 'L0-provider': 0.0006595174358466762, 'L0-provider_terminal': 0.0005965253140918323, 'L1': 0.12606571688611484, 'L1_terminal': 0.009357109064126647}
+{'placement': 'P3 (3,5) balanced', 'period_h': 24, 'L0-provider': 0.0007977596892849245, 'L0-provider_terminal': 0.0005965253140918323, 'L1': 0.11361731919210451, 'L1_terminal': 0.009357109064126647}
+{'placement': 'P3 (3,5) balanced', 'period_h': 168, 'L0-provider': 0.0019307446056026898, 'L0-provider_terminal': 0.0005965253140918323, 'L1': 0.11057337100330332, 'L1_terminal': 0.009357109064126647}
+{'placement': 'P3 (3,5) balanced', 'period_h': 720, 'L0-provider': 0.006573976505435492, 'L0-provider_terminal': 0.0005965253140918323, 'L1': 0.11262341930539156, 'L1_terminal': 0.009357109064126647}
+{'placement': 'P8 (3,5) authority-disjoint', 'period_h': 1, 'L0-provider': 0.00010793891273126684, 'L0-provider_terminal': 0.00010792260587813529, 'L1': 0.00013314779890131236, 'L1_terminal': 0.00013312757867159293}
+{'placement': 'P8 (3,5) authority-disjoint', 'period_h': 6, 'L0-provider': 0.00010803897813988891, 'L0-provider_terminal': 0.00010792260587813529, 'L1': 0.0001332718735804928, 'L1_terminal': 0.00013312757867159293}
+{'placement': 'P8 (3,5) authority-disjoint', 'period_h': 24, 'L0-provider': 0.00010924552868741594, 'L0-provider_terminal': 0.00010792260587813529, 'L1': 0.0001347677311869335, 'L1_terminal': 0.00013312757867159293}
+{'placement': 'P8 (3,5) authority-disjoint', 'period_h': 168, 'L0-provider': 0.000165584471998189, 'L0-provider_terminal': 0.00010792260587813529, 'L1': 0.00020454834560710558, 'L1_terminal': 0.00013312757867159293}
+{'placement': 'P8 (3,5) authority-disjoint', 'period_h': 720, 'L0-provider': 0.0011045719190945224, 'L0-provider_terminal': 0.00010792260587813529, 'L1': 0.0013631130806375797, 'L1_terminal': 0.00013312757867159293}
+{'placement': 'B4 single custodian', 'period_h': 1, 'L0-provider': 0.5225432638456843, 'L0-provider_terminal': 0.022349211540769732, 'L1': 0.7314120849991196, 'L1_terminal': 0.03114840893471151}
+{'placement': 'B4 single custodian', 'period_h': 6, 'L0-provider': 0.31402146206185316, 'L0-provider_terminal': 0.022349211540769732, 'L1': 0.4394732436995791, 'L1_terminal': 0.03114840893471151}
+{'placement': 'B4 single custodian', 'period_h': 24, 'L0-provider': 0.2826816748803706, 'L0-provider_terminal': 0.022349211540769732, 'L1': 0.3955618599517253, 'L1_terminal': 0.03114840893471151}
+{'placement': 'B4 single custodian', 'period_h': 168, 'L0-provider': 0.2732330437264258, 'L0-provider_terminal': 0.022349211540769732, 'L1': 0.3820474544558042, 'L1_terminal': 0.03114840893471151}
+{'placement': 'B4 single custodian', 'period_h': 720, 'L0-provider': 0.2701386597333079, 'L0-provider_terminal': 0.022349211540769732, 'L1': 0.3766348012432341, 'L1_terminal': 0.03114840893471151}
+P2/P8 ratio L1: 10..13112
+P2/P3 ratio L0: 4.6..296.2   L1: 0.99..1.00

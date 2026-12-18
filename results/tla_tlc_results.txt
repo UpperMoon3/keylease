@@ -1,0 +1,28 @@
+== c232: N=3 T=2 W=2 MaxEpoch=4 MaxCrash=3 MaxFail=0 KeepCommitted=TRUE ResumeQuorum=2
+Model checking completed. No error has been found.
+4683045 states generated, 459994 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 33.
+== c233: N=3 T=2 W=3 MaxEpoch=4 MaxCrash=3 MaxFail=1 KeepCommitted=TRUE ResumeQuorum=3
+Model checking completed. No error has been found.
+2734179 states generated, 315568 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 37.
+== c423: N=4 T=2 W=3 MaxEpoch=4 MaxCrash=3 MaxFail=1 KeepCommitted=TRUE ResumeQuorum=3
+Model checking completed. No error has been found.
+165715135 states generated, 13931896 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 41.
+== mut_resume_t: N=4 T=2 W=3 MaxEpoch=4 MaxCrash=3 MaxFail=1 KeepCommitted=TRUE ResumeQuorum=2
+Error: Invariant CommittedRecoverable is violated.
+9319 states generated, 2062 distinct states found, 1147 states left on queue.
+The depth of the complete state graph search is 9.
+== mut_drop_comm: N=3 T=2 W=2 MaxEpoch=4 MaxCrash=2 MaxFail=0 KeepCommitted=FALSE ResumeQuorum=2
+Error: Invariant CommittedRecoverable is violated.
+219 states generated, 86 distinct states found, 45 states left on queue.
+The depth of the complete state graph search is 7.
+== c534: N=5 T=3 W=4 MaxEpoch=3 MaxCrash=2 MaxFail=1 KeepCommitted=TRUE ResumeQuorum=4
+Model checking completed. No error has been found.
+24427619 states generated, 1707868 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 35.
+== c535: N=5 T=3 W=5 MaxEpoch=3 MaxCrash=1 MaxFail=2 KeepCommitted=TRUE ResumeQuorum=5
+Model checking completed. No error has been found.
+11181087 states generated, 893984 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 38.

@@ -1,0 +1,2 @@
+{'kdf': 'sealed', 'exposed_items': ['kcust', 'kdev', 'kek'], 'epoch_at_exposure': 1, 'epoch_at_seizure': 2, 'r1_with_exposed_kek': True, 'r2_by_t_custodians': True}
+{'kdf': 'keystore', 'exposed_items': ['kcust', 'kek'], 'epoch_at_exposure': 1, 'epoch_at_seizure': 2, 'r1_with_exposed_kek': True, 'r2_by_t_custodians': False, 'keystore_derive_without_access': 'AccessDenied'}
