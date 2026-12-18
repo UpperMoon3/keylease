@@ -10,5 +10,7 @@ python3 e4_bench.py           > ../results/e4_log.txt
 python3 e6_models.py          > ../results/e6_log.txt
 python3 e7_composition.py     > ../results/e7_log.txt
 python3 e8_exposure.py        > ../results/e8_log.txt
+python3 e10_legal_reach.py    > ../results/e10_log.txt
+python3 e11_memory.py         > ../results/e11_log.txt
 python3 make_tables.py
 python3 make_figs.py
