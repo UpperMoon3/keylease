@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.Locale;
 
 import javax.crypto.Cipher;
+import javax.crypto.Mac;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 import javax.crypto.SecretKeyFactory;
@@ -41,7 +42,9 @@ import javax.crypto.spec.GCMParameterSpec;
  * Measures the Android Keystore operations that KeyLease performs on a
  * device: ECDSA P-256 signing of custody requests (AFU class and
  * user-authentication-bound "presence" class), AES-256-GCM sealing and
- * opening of the 32-byte device factor, key generation and key attestation,
+ * opening of the 32-byte device factor, the in-keystore HMAC-SHA256 key
+ * derivation under a non-exportable device key (AFU and presence class),
+ * key generation and key attestation,
  * in the TEE and, where available, in StrongBox. Results go to logcat
  * (tag KLBENCH) and to files/keystore_bench.json.
  */
@@ -150,6 +153,46 @@ public class MainActivity extends Activity {
         return g.generateKey();
     }
 
+    SecretKey genHmac(String alias, boolean strongbox, boolean authBound,
+                      boolean unlockedRequired) throws Exception {
+        KeyGenParameterSpec.Builder sb = new KeyGenParameterSpec.Builder(alias,
+                KeyProperties.PURPOSE_SIGN);
+        if (strongbox) sb.setIsStrongBoxBacked(true);
+        if (authBound) {
+            sb.setUserAuthenticationRequired(true);
+            sb.setUserAuthenticationParameters(300,
+                    KeyProperties.AUTH_DEVICE_CREDENTIAL
+                            | KeyProperties.AUTH_BIOMETRIC_STRONG);
+            sb.setInvalidatedByBiometricEnrollment(false);
+        }
+        if (unlockedRequired) sb.setUnlockedDeviceRequired(true);
+        KeyGenerator g = KeyGenerator.getInstance(
+                KeyProperties.KEY_ALGORITHM_HMAC_SHA256, "AndroidKeyStore");
+        g.init(sb.build());
+        return g.generateKey();
+    }
+
+    /** KEK derivation input: "kek" || D || e || K_cust (32 B). */
+    void hmac(String tag, boolean sb, String cls, boolean auth, boolean unl)
+            throws Exception {
+        final SecretKey key = genHmac("kdf-" + cls + "-" + tag, sb, auth, unl);
+        SecretKeyFactory skf = SecretKeyFactory.getInstance(key.getAlgorithm(),
+                "AndroidKeyStore");
+        note(tag + " HMAC key (" + cls + ") security level",
+                level((KeyInfo) skf.getKeySpec(key, KeyInfo.class)));
+        final byte[] in = new byte[3 + 16 + 8 + 32];
+        new SecureRandom().nextBytes(in);
+        try {
+            record(tag + " HMAC-SHA256 derive (" + cls + ")", time(() -> {
+                Mac m = Mac.getInstance("HmacSHA256");
+                m.init(key);
+                if (m.doFinal(in).length != 32) throw new IllegalStateException();
+            }, WARM, N));
+        } catch (UserNotAuthenticatedException e) {
+            note(tag + " HMAC (" + cls + ") use", "UserNotAuthenticatedException");
+        }
+    }
+
     void backend(String tag, boolean sb) throws Exception {
         final byte[] msg = new byte[200];
         new SecureRandom().nextBytes(msg);
@@ -200,6 +243,11 @@ public class MainActivity extends Activity {
             byte[] p = c.doFinal(ct[1]);
             if (!Arrays.equals(p, kdev)) throw new IllegalStateException("open");
         }, WARM, N));
+        // in-keystore derivation under the non-exportable device key
+        hmac(tag, sb, "AFU class", false, false);
+        hmac(tag, sb, "AFU class, unlocked device required", false, true);
+        if (getSystemService(KeyguardManager.class).isDeviceSecure())
+            hmac(tag, sb, "presence class", true, false);
         // key attestation (A5): generation with a challenge and chain length
         final byte[] chal = new byte[32];
         new SecureRandom().nextBytes(chal);
