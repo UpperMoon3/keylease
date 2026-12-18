@@ -14,6 +14,9 @@ The device state is one of "bfu" (before first unlock), "locked" (after
 first unlock, screen locked) and "unlocked". An adversary is modelled by the
 access level it obtains to this object, never by reading its fields.
 """
+import hashlib
+import hmac
+
 from .prims import SigKey, aead_seal, aead_open, rand
 
 
@@ -25,8 +28,12 @@ class KeyStore:
     def __init__(self):
         self._sig = {"auth": SigKey(), "presence": SigKey()}
         self._seal = {"seal_afu": rand(32), "seal_presence": rand(32)}
+        # non-exportable HMAC keys: the device factor K_dev when the key
+        # derivation runs inside the key store (Android HMAC-SHA256 keys)
+        self._mac = {"kdf_afu": rand(32), "kdf_presence": rand(32)}
         self._class = {"auth": "afu", "presence": "presence",
-                       "seal_afu": "afu", "seal_presence": "presence"}
+                       "seal_afu": "afu", "seal_presence": "presence",
+                       "kdf_afu": "afu", "kdf_presence": "presence"}
         self.state = "unlocked"
         self.calls = 0          # number of key-store operations (audit aid)
 
@@ -53,6 +60,11 @@ class KeyStore:
     def open(self, name, blob, ad=b""):
         self._check(name)
         return aead_open(self._seal[name], blob, ad)
+
+    def derive(self, name, msg):
+        """HMAC-SHA256 under a key that never leaves the key store."""
+        self._check(name)
+        return hmac.new(self._mac[name], msg, hashlib.sha256).digest()
 
 
 class AdversaryKeyStore:
@@ -83,3 +95,6 @@ class AdversaryKeyStore:
 
     def open(self, name, blob, ad=b""):
         return self._with_state(self._ks.open, name, blob, ad)
+
+    def derive(self, name, msg):
+        return self._with_state(self._ks.derive, name, msg)

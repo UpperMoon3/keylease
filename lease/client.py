@@ -79,7 +79,7 @@ def challenge_request(cid, dev_id, kind):
 class LeaseClient:
     def __init__(self, dev_id, ks, net, disk, t, n, w=None, pq=True,
                  device_factor=True, get_signer="auth", crash_at=(),
-                 kdev_seal=None):
+                 kdev_seal=None, kdf="keystore"):
         self.dev, self.ks, self.net, self.disk = dev_id, ks, net, disk
         self.t, self.n, self.w = t, n, (w or t)
         self.pq = pq
@@ -92,7 +92,14 @@ class LeaseClient:
         self.kdev_seal = kdev_seal or ("seal_presence"
                                        if get_signer == "presence"
                                        else "seal_afu")
+        # kdf="keystore": K_dev is a non-exportable HMAC key and KEK_e is
+        # derived inside the key store, so K_dev never reaches memory;
+        # kdf="sealed": K_dev is unsealed into memory and hashed with HKDF
+        # (the submitted design, kept to reproduce its memory exposure)
+        self.kdf = kdf
+        self.kdf_key = self.kdev_seal.replace("seal_", "kdf_")
         self.crash_at = set(crash_at)
+        self.mem = {}            # secrets of the last derivation (for E11)
         self.kek = None          # volatile memory only
         self.epoch = None
 
@@ -128,7 +135,15 @@ class LeaseClient:
         return self.ks.open(self.kdev_seal, self.disk["kdev"], self.dev)
 
     def _kek(self, kcust, epoch):
-        return hkdf(self._kdev() + kcust, b"lease-kek" + enc(self.dev, epoch))
+        info = b"lease-kek" + enc(self.dev, epoch)
+        if self.device_factor and self.kdf == "keystore":
+            kek = hkdf(self.ks.derive(self.kdf_key, info + kcust), info)
+            self.mem = {"kcust": kcust, "kek": kek}
+            return kek
+        kdev = self._kdev()
+        kek = hkdf(kdev + kcust, info)
+        self.mem = {"kdev": kdev, "kcust": kcust, "kek": kek}
+        return kek
 
     @staticmethod
     def _kc(kek, dev, epoch):
@@ -152,7 +167,8 @@ class LeaseClient:
             c.enroll(dev_id, ks.public("auth"), ks.public("presence"),
                      owner_pk)
         self = cls(dev_id, ks, net, disk, t, n, w, **kw)
-        disk["kdev"] = ks.seal(self.kdev_seal, rand(32), dev_id)
+        if self.kdf == "sealed":
+            disk["kdev"] = ks.seal(self.kdev_seal, rand(32), dev_id)
         self._rotate(initial=True)
         return self
 
