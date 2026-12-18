@@ -37,7 +37,7 @@ class World:
     """One device of one user, its custodians, and the owner authority."""
 
     def __init__(self, design, t=3, n=5, w=None, lease=72 * HOUR,
-                 hard=30 * DAY, pq=True, dev=b"device-A"):
+                 hard=30 * DAY, pq=True, dev=b"device-A", kdf="keystore"):
         self.design, self.dev = design, dev
         self.clock = Clock()
         self.ks = KeyStore()
@@ -68,7 +68,8 @@ class World:
             dev, self.ks, self.net, self.owner.key.pk, self.t, self.n, self.w,
             pq=pq, device_factor=(design != "B3"),
             get_signer="presence" if design in STRICT else "auth",
-            kdev_seal="seal_afu" if design == "L-strict-afu" else None)
+            kdev_seal="seal_afu" if design == "L-strict-afu" else None,
+            kdf=kdf)
 
     # ----------------------------------------------------------- user side
     def user_unlock(self):
@@ -99,7 +100,7 @@ class World:
             self.dev, aks, self.net, copy.deepcopy(image), self.t, self.n,
             self.w, pq=self.pq, device_factor=(self.design != "B3"),
             get_signer=get_signer or self.client.get_signer,
-            kdev_seal=self.client.kdev_seal)
+            kdev_seal=self.client.kdev_seal, kdf=self.client.kdf)
 
     def adversary_read(self, image, level, rid, get_signer=None):
         """Run the application's own unlock path with the adversary's

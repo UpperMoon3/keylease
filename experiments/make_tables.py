@@ -205,3 +205,69 @@ for b in ("TEE", "StrongBox"):
         15 * pres))
 w("keystore_derived.tex", "\n".join(derived) + "\n")
 print("E9 tables written")
+
+
+# ---------------------------------------------------------------- E10
+def simc(x, ci):
+    if x == 0:
+        return r"0 ($<%s$)" % sci(ci[1]).replace("$", "")
+    return sci(x)
+
+
+def sci(x):
+    if x >= 0.01 or x == 0:
+        return "%.3f" % x
+    m, e = ("%.1e" % x).split("e")
+    return r"$%s{\times}10^{%d}$" % (m, int(e))
+
+
+e10 = json.load(open(OUT + "/e10_legal_reach.json"))
+short = lambda s: s.split(" ")[0]
+rows = []
+exp = {(r["placement"], r["level"]): r for r in e10["exposure"]}
+for r in e10["thresholds"]:
+    p = r["placement"]
+    l0, l1 = exp[(p, "L0-provider")], exp[(p, "L1")]
+    by = ", ".join(r["L1_bypass_by"])
+    rows.append(r"%s & (%d,%d) & %d / %d / %d & %s & %s & %s & %s \\" % (
+        short(p), r["t"], r["n"], r["L0_bypass"], r["L1_bypass"],
+        r["L2_bypass"], by, sci(l0["bound"]), sci(l1["bound"]),
+        simc(l1["simulated"], l1["wilson95"])))
+open(os.path.join(TAB, "legal.tex"), "w").write("\n".join(rows) + "\n")
+
+rows = []
+for r in e10["dwell"]:
+    if r["dwell_days"] not in (0, 7, 21, 60):
+        continue
+    s0 = simc(r["simulated_L0"], r["wilson95_L0"]) if "simulated" in r else "---"
+    s1 = simc(r["simulated"], r["wilson95"]) if "simulated" in r else "---"
+    rows.append(r"%s & %d & %s & %s & %s & %s \\" % (
+        short(r["placement"]), r["dwell_days"], sci(min(1.0, r["bound_L0"])),
+        s0, sci(min(1.0, r["bound_L1"])), s1))
+open(os.path.join(TAB, "dwell.tex"), "w").write("\n".join(rows) + "\n")
+
+rows = []
+for r in e10["sweep"]:
+    if r["lambda"] in (0.05, 0.2, 0.8) and r["Lambda"] in (0.0125, 0.05, 0.2):
+        g = lambda k: r[k]
+        rows.append(r"%g & %g & %s & %s & %.0f & %s & %s \\" % (
+            r["lambda"], r["Lambda"],
+            sci(g("P2 (3,5) one provider|L0-provider")),
+            sci(g("P3 (3,5) balanced|L0-provider")),
+            r["ratio_P2_P3_L0"],
+            sci(g("P3 (3,5) balanced|L1")),
+            sci(g("P8 (3,5) authority-disjoint|L1"))))
+open(os.path.join(TAB, "sweep.tex"), "w").write("\n".join(rows) + "\n")
+
+rows = []
+rot = {}
+for r in e10["rotation"]:
+    rot.setdefault(r["period_h"], {})[short(r["placement"])] = r
+lab = {1: "1 h", 6: "6 h", 24: "1 day", 168: "7 days", 720: "30 days"}
+for per in (1, 6, 24, 168, 720):
+    d = rot[per]
+    rows.append(r"%s & %s & %s & %s & %s & %s \\" % (
+        lab[per], sci(d["P2"]["L0-provider"]), sci(d["P3"]["L0-provider"]),
+        sci(d["P8"]["L0-provider"]), sci(d["P8"]["L1"]),
+        sci(d["B4"]["L0-provider"])))
+open(os.path.join(TAB, "rotation.tex"), "w").write("\n".join(rows) + "\n")
