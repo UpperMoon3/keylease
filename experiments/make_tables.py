@@ -271,3 +271,30 @@ for per in (1, 6, 24, 168, 720):
         sci(d["P8"]["L0-provider"]), sci(d["P8"]["L1"]),
         sci(d["B4"]["L0-provider"])))
 open(os.path.join(TAB, "rotation.tex"), "w").write("\n".join(rows) + "\n")
+
+# E12: cold opens on the phone against networked custodians
+p12 = OUT + "/e12_summary.json"
+if os.path.exists(p12):
+    e12 = json.load(open(p12))
+    names = {"t2n3": r"$(2,3)$: AMS, NSK, MSK",
+             "t2n4": r"$(2,4)$: + home", "t3n4": r"$(3,4)$: + home"}
+    rows = []
+    for prof in ("t2n3", "t2n4", "t3n4"):
+        cells = []
+        for net in ("wifi", "cellular"):
+            v = e12[net]["per_profile"][prof]
+            cells.append(r"%.0f (%.0f--%.0f) & %.0f & %d/%d" % (
+                v["open_median"], v["open_q1"], v["open_q3"], v["open_p95"],
+                v["ok"], v["n"]))
+        rows.append(names[prof] + " & " + " & ".join(cells) + r" \\")
+    w("e12.tex", "\n".join(rows) + "\n")
+    rows = []
+    lab = {1: "Amsterdam", 2: "Novosibirsk", 3: "Moscow",
+           4: "Home (tunnel)"}
+    for cid in ("1", "2", "3", "4"):
+        a = e12["wifi"]["per_profile"]["t2n4"]["custodians"][cid]
+        b = e12["cellular"]["per_profile"]["t2n4"]["custodians"][cid]
+        rows.append(r"%s & %.0f & %.0f & %.0f & %.0f & %.1f \\" % (
+            lab[int(cid)], a["connect"], a["rtt"], b["connect"], b["rtt"],
+            a["proc"]))
+    w("e12_custodians.tex", "\n".join(rows) + "\n")
