@@ -23,13 +23,27 @@ Time-Bounded At-Rest Protection of Seized Endpoints in Managed Device Fleets".
                       sweep, breach dwell time, rotation period
                   e11 transient memory disclosure: sealed vs in-keystore
                       device-key derivation
+                  e12 networked testbed: e12_provision.py (deliver a device's
+                      signed share records), e12_phone.sh (drive the phone over
+                      adb: enroll, cold opens on Wi-Fi / cellular),
+                      e12_rotate.py (full protocol from a laptop),
+                      e12_report.py (summary)
                   make_tables.py / make_figs.py -> ../paper/{tables,figs}
+    lease/server.py, lease/remote.py
+                  E12: the custodian as an HTTPS service (pinned self-signed
+                  certificate, admin port on localhost) and its client side
+    deploy/       install_custodian.sh: systemd service on Ubuntu
     android/      E9: Android Keystore benchmark app (Java, built with the SDK
                   command-line tools by build.sh; prebuilt keylease-bench.apk).
                   Install, run, then read files/keystore_bench.json with
                   `adb shell run-as kz.keylease.bench cat files/keystore_bench.json`
+                  E12: Proto.java / Testbed.java implement the GET path of the
+                  client (wire-compatible with lease/); modes "enroll" and
+                  "open" (see experiments/e12_phone.sh); desktop/DesktopTest
+                  runs the same code on a JDK against local custodians
     results/      raw JSON results and the logs of the reported runs
-                  (e9_keystore_run1/2.json: POCO X8 Pro, Android 16, MT6899)
+                  (e9_keystore_run1/2.json: POCO X8 Pro, Android 16, MT6899;
+                  e12_phone_wifi/cellular.json: cold opens, same phone)
     tla/          TLA+ model of rotation/resume and TLC configurations
                   (run_tlc.sh; results in results/tla_tlc_results.txt)
     tests/        cross-checks (ML-KEM interop with kyber-py, Shamir)
