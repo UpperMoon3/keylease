@@ -62,7 +62,12 @@ public class MainActivity extends Activity {
         ScrollView sv = new ScrollView(this);
         sv.addView(view);
         setContentView(sv);
-        new Thread(this::runAll).start();
+        final String mode = getIntent().getStringExtra("mode");
+        new Thread(() -> {
+            if ("enroll".equals(mode)) tbEnroll();
+            else if ("open".equals(mode)) tbOpen();
+            else runAll();
+        }).start();
     }
 
     void out(String s) {
@@ -329,6 +334,190 @@ public class MainActivity extends Activity {
                 o.write(("[\n" + json + "\n]\n").getBytes(StandardCharsets.UTF_8));
             }
             out("DONE " + f.getAbsolutePath());
+        } catch (Throwable t) {
+            out("ERROR " + Log.getStackTraceString(t));
+        }
+    }
+
+    // ---------------------------------------------------------------- E12
+    // Networked testbed. The Mac pushes files/testbed.json
+    //   {"custodians":[{"cid","url","pin"}], "profiles":[{"name","t","cids"}]}
+    // "enroll" creates the device keys and, per profile, epoch 1 and its
+    // shares (files/bundle.json, delivered to the custodians by the Mac);
+    // "open" runs cold opens and writes files/e12_<label>.json.
+
+    static final String TB_AUTH = "tb_auth", TB_PRES = "tb_presence", TB_KDF = "tb_kdf";
+
+    java.security.PrivateKey ksPriv(String alias) throws Exception {
+        KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
+        ks.load(null);
+        return (java.security.PrivateKey) ks.getKey(alias, null);
+    }
+
+    PublicKey ksPub(String alias) throws Exception {
+        KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
+        ks.load(null);
+        return ks.getCertificate(alias).getPublicKey();
+    }
+
+    SecretKey ksSecret(String alias) throws Exception {
+        KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
+        ks.load(null);
+        return (SecretKey) ks.getKey(alias, null);
+    }
+
+    Proto.Signer ksSigner(String alias) throws Exception {
+        final java.security.PrivateKey k = ksPriv(alias);
+        return msg -> {
+            Signature s = Signature.getInstance("SHA256withECDSA");
+            s.initSign(k);
+            s.update(msg);
+            return s.sign();
+        };
+    }
+
+    Proto.Deriver ksDeriver(String alias) throws Exception {
+        final SecretKey k = ksSecret(alias);
+        return msg -> {
+            Mac m = Mac.getInstance("HmacSHA256");
+            m.init(k);
+            return m.doFinal(msg);
+        };
+    }
+
+    String readFile(String name) throws Exception {
+        return new String(java.nio.file.Files.readAllBytes(
+                new File(getFilesDir(), name).toPath()), StandardCharsets.UTF_8);
+    }
+
+    void writeFile(String name, String data) throws Exception {
+        try (FileOutputStream o = new FileOutputStream(new File(getFilesDir(), name))) {
+            o.write(data.getBytes(StandardCharsets.UTF_8));
+        }
+    }
+
+    java.util.Map<Long, Proto.Custodian> tbCustodians(org.json.JSONObject tb) throws Exception {
+        java.util.Map<Long, Proto.Custodian> m = new java.util.HashMap<>();
+        org.json.JSONArray a = tb.getJSONArray("custodians");
+        for (int i = 0; i < a.length(); i++) {
+            org.json.JSONObject c = a.getJSONObject(i);
+            String pin = c.optString("pin", "");
+            m.put(c.getLong("cid"), new Proto.Custodian(c.getLong("cid"),
+                    c.getString("url"), pin.isEmpty() || "null".equals(pin) ? null : pin));
+        }
+        return m;
+    }
+
+    void tbEnroll() {
+        try {
+            org.json.JSONObject tb = new org.json.JSONObject(readFile("testbed.json"));
+            java.util.Map<Long, Proto.Custodian> cm = tbCustodians(tb);
+            genEc(TB_AUTH, false, false, null);
+            genEc(TB_PRES, false, true, null);
+            genHmac(TB_KDF, false, false, false);
+            KeyInfo ki = (KeyInfo) KeyFactory.getInstance("EC", "AndroidKeyStore")
+                    .getKeySpec(ksPriv(TB_AUTH), KeyInfo.class);
+            out("tb keys: " + level(ki));
+            Proto.Signer pres = ksSigner(TB_PRES);
+            Proto.Deriver kdf = ksDeriver(TB_KDF);
+            byte[] pkA = ksPub(TB_AUTH).getEncoded(), pkP = ksPub(TB_PRES).getEncoded();
+            org.json.JSONArray ps = tb.getJSONArray("profiles");
+            org.json.JSONArray saved = new org.json.JSONArray();
+            StringBuilder bundles = new StringBuilder("[");
+            for (int i = 0; i < ps.length(); i++) {
+                org.json.JSONObject pj = ps.getJSONObject(i);
+                Testbed.Profile p = new Testbed.Profile();
+                p.name = pj.getString("name");
+                p.t = pj.getInt("t");
+                p.dev = Proto.cat(Proto.s("phone-" + p.name + "-"), Proto.rand(8));
+                org.json.JSONArray cids = pj.getJSONArray("cids");
+                for (int k = 0; k < cids.length(); k++) p.cs.add(cm.get(cids.getLong(k)));
+                bundles.append(i == 0 ? "" : ",\n").append(
+                        Testbed.enroll(p, pres, kdf, pkA, pkP));
+                saved.put(new org.json.JSONObject().put("name", p.name)
+                        .put("dev", Proto.hex(p.dev)).put("t", p.t).put("epoch", p.epoch)
+                        .put("kc", Proto.hex(p.kc)).put("cids", cids));
+                out("enrolled " + p.name);
+            }
+            writeFile("bundle.json", bundles.append("]\n").toString());
+            writeFile("profiles.json", saved.toString());
+            getSharedPreferences("tb", MODE_PRIVATE).edit().putLong("ctr", 0).commit();
+            out("DONE enroll");
+        } catch (UserNotAuthenticatedException e) {
+            out("ERROR unlock the phone and run enroll again (presence key)");
+        } catch (Throwable t) {
+            out("ERROR " + Log.getStackTraceString(t));
+        }
+    }
+
+    String transport() {
+        try {
+            android.net.ConnectivityManager cm = getSystemService(
+                    android.net.ConnectivityManager.class);
+            android.net.NetworkCapabilities nc = cm.getNetworkCapabilities(cm.getActiveNetwork());
+            if (nc == null) return "none";
+            if (nc.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)) return "wifi";
+            if (nc.hasTransport(android.net.NetworkCapabilities.TRANSPORT_CELLULAR)) return "cellular";
+            return "other";
+        } catch (Throwable t) {
+            return "unknown";
+        }
+    }
+
+    void tbOpen() {
+        try {
+            String label0 = getIntent().getStringExtra("label");
+            int trials = getIntent().getIntExtra("trials", 30);
+            int delay = getIntent().getIntExtra("delay", 0);
+            for (int k = delay; k > 0; k -= 5) {
+                out("starting in " + k + " s");
+                Thread.sleep(Math.min(5, k) * 1000L);
+            }
+            String label = label0 != null ? label0 : transport();
+            org.json.JSONObject tb = new org.json.JSONObject(readFile("testbed.json"));
+            java.util.Map<Long, Proto.Custodian> cm = tbCustodians(tb);
+            org.json.JSONArray saved = new org.json.JSONArray(readFile("profiles.json"));
+            List<Testbed.Profile> ps = new ArrayList<>();
+            for (int i = 0; i < saved.length(); i++) {
+                org.json.JSONObject pj = saved.getJSONObject(i);
+                Testbed.Profile p = new Testbed.Profile();
+                p.name = pj.getString("name");
+                p.dev = Proto.unhex(pj.getString("dev"));
+                p.t = pj.getInt("t");
+                p.epoch = pj.getLong("epoch");
+                p.kc = Proto.unhex(pj.getString("kc"));
+                org.json.JSONArray cids = pj.getJSONArray("cids");
+                for (int k = 0; k < cids.length(); k++) p.cs.add(cm.get(cids.getLong(k)));
+                ps.add(p);
+            }
+            Proto.Signer auth = ksSigner(TB_AUTH);
+            Proto.Deriver kdf = ksDeriver(TB_KDF);
+            PublicKey pres = ksPub(TB_PRES);
+            android.content.SharedPreferences sp = getSharedPreferences("tb", MODE_PRIVATE);
+            java.util.concurrent.atomic.AtomicLong ctr =
+                    new java.util.concurrent.atomic.AtomicLong(sp.getLong("ctr", 0));
+            java.util.concurrent.ExecutorService pool = Testbed.pool();
+            StringBuilder j = new StringBuilder();
+            j.append(String.format(Locale.US,
+                    "{\"device\":\"%s %s\",\"android\":\"%s\",\"label\":\"%s\","
+                            + "\"transport\":\"%s\",\"start\":%d,\"trials\":[\n",
+                    Build.MANUFACTURER, Build.MODEL, Build.VERSION.RELEASE, label,
+                    transport(), System.currentTimeMillis()));
+            int done = 0;
+            for (int i = 0; i < trials; i++) {
+                for (Testbed.Profile p : ps) {
+                    String line = Testbed.open(p, auth, kdf, pres, ctr, pool);
+                    sp.edit().putLong("ctr", ctr.get()).commit();
+                    j.append(done++ == 0 ? "" : ",\n").append(line);
+                    out(i + " " + line.substring(0, Math.min(140, line.length())));
+                    Thread.sleep(300);
+                }
+            }
+            pool.shutdownNow();
+            j.append(String.format(Locale.US, "\n],\"end\":%d,\"transport_end\":\"%s\"}\n",
+                    System.currentTimeMillis(), transport()));
+            writeFile("e12_" + label + ".json", j.toString());
+            out("DONE open " + label);
         } catch (Throwable t) {
             out("ERROR " + Log.getStackTraceString(t));
         }
