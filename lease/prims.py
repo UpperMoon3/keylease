@@ -13,6 +13,7 @@ from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PrivateKey, Ed25519PublicKey)
+from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.x25519 import (
     X25519PrivateKey, X25519PublicKey)
 from cryptography.exceptions import InvalidSignature, InvalidTag
@@ -96,10 +97,20 @@ class SigKey:
 
 
 def verify(pk, sig, msg):
+    """Ed25519 for 32-byte raw keys; ECDSA P-256 with SHA-256 (DER
+    signature) for DER SubjectPublicKeyInfo keys, as exported by the
+    Android Keystore for device keys."""
     try:
-        Ed25519PublicKey.from_public_bytes(pk).verify(sig, msg)
+        if len(pk) == 32:
+            Ed25519PublicKey.from_public_bytes(pk).verify(sig, msg)
+        else:
+            key = serialization.load_der_public_key(pk)
+            if not isinstance(key, ec.EllipticCurvePublicKey) or \
+                    key.curve.name != "secp256r1":
+                return False
+            key.verify(sig, msg, ec.ECDSA(hashes.SHA256()))
         return True
-    except InvalidSignature:
+    except (InvalidSignature, ValueError):
         return False
 
 
